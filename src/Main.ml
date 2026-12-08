@@ -187,6 +187,20 @@ let () =
          2 with '-mark-ids s1,s2', or '-mark-ids s@1, s@2. The supported \
          prefixes are: 's' (symbolic value id), 'b' (borrow id), 'a' \
          (abstraction id), 'r' (region id), 'f' (pure free variable id)." );
+      ( "-choice-funs",
+        Arg.String
+          (fun pats ->
+            Config.choice_funs :=
+              !Config.choice_funs @ String.split_on_char ',' pats),
+        " Declare that the opaque functions, and the methods of the traits \
+         declared in the crate, whose name matches one of the given patterns \
+         may make choices: they draw random bytes, for instance. Such a \
+         function does not return a 'Result' but a computation with the choice \
+         effect, like the functions which call it (Lean backend only). Declare \
+         a trait method if an implementation of the trait in another crate may \
+         make choices. The patterns are separated by commas without spaces; \
+         the option can be used several times. For instance: '-choice-funs \
+         my_crate::sys::read_entropy,my_crate::MyTrait::my_method'." );
       ("-sequential", Arg.Clear parallel, " Execute sequentially");
       ( "-no-progress-bar",
         Arg.Clear progress_bar,
